@@ -82,7 +82,7 @@
 .st-split { position: relative; height: clamp(320px, 52vw, 600px); overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; }
 /* Each half is its own layer, Rajneeti above GeoPolitics, so a half's title never shows over the other half. */
 .st-side { position: absolute; inset: 0; isolation: isolate; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(18px, 3vw, 40px); color: #fff; text-decoration: none; }
-.st-side.gp { background: var(--gp-bg) url(/site/map.jpg) 62% 30% / cover; }
+.st-side.gp { background: #1b6fb0 url(/geopolitics/city/home_side.jpg) 50% 40% / cover; }
 .st-side.gp::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4,17,27,.95), rgba(4,17,27,.2) 60%); }
 /* White text here: the Rajneeti page's own .rj rule (dark ink) also matches this half. */
 .st-side.rj { color: #fff; font-family: var(--f-body); z-index: 2; background: #ffd9a8 url(/site/rj_play-screen.jpg) 60% center / cover; clip-path: inset(0 0 0 var(--cut, 55%)); }

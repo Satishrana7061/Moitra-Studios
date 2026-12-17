@@ -7,9 +7,9 @@ import MoitraSeal from './redesign/MoitraSeal';
 // The studio's front page (redesign approved 28 Oct 2026): both games in one hero, split by a
 // seam the visitor can drag; a news strip; then what the studio is and a card for each game.
 const GP_TICKER = [
-  ['WORLD BRIEF', 'Red Sea shipping disrupted - Trade cards cost +1 energy there today'],
-  ['MISSION', 'Chip supply check at the US-China chip controls'],
-  ['THIS WEEK', 'Oil shock week'],
+  ['GEOPOLITICS', 'Delhi opens its first Metro line - rush-hour jams ease in three wards'],
+  ['DELHI', 'Diwali lights up 70 wards tonight'],
+  ['INDIA ROOM', '36 states, 36 real chief ministers - trade, help and race to the top'],
 ];
 
 const StudioHome: React.FC = () => {
@@ -20,9 +20,9 @@ const StudioHome: React.FC = () => {
     // After the site-wide default (App's useSEO runs after this page's effects on first load).
     const t = setTimeout(() => {
       document.title = 'Moitra Studios | GeoPolitics and Rajneeti strategy games';
-      document.querySelector('meta[name="description"]')?.setAttribute('content', 'Moitra Studios makes strategy games about how power works: GeoPolitics, the card game played on a living world map, and Rajneeti, the Indian election strategy game.');
+      document.querySelector('meta[name="description"]')?.setAttribute('content', 'Moitra Studios makes strategy games about how power works: GeoPolitics, the city builder where you build your state and lead India, and Rajneeti, the Indian election strategy game.');
       document.querySelector('meta[property="og:title"]')?.setAttribute('content', 'Moitra Studios | GeoPolitics and Rajneeti strategy games');
-      document.querySelector('meta[property="og:description"]')?.setAttribute('content', 'Moitra Studios makes strategy games about how power works: GeoPolitics, the card game played on a living world map, and Rajneeti, the Indian election strategy game.');
+      document.querySelector('meta[property="og:description"]')?.setAttribute('content', 'Moitra Studios makes strategy games about how power works: GeoPolitics, the city builder where you build your state and lead India, and Rajneeti, the Indian election strategy game.');
     }, 0);
     return () => clearTimeout(t);
   }, []);
@@ -61,7 +61,7 @@ const StudioHome: React.FC = () => {
     <div className="rd-page st w-full flex-1">
       <div className="st-split" ref={split} style={{ ['--cut' as string]: '55%' } as React.CSSProperties}>
         <Link to="/geopolitics" className="st-side gp" aria-label="GeoPolitics">
-          <div className="st-lbl"><small>World strategy · card game</small><strong>GEOPOLITICS</strong><span>The world map is the board. Today's news sets the missions.</span></div>
+          <div className="st-lbl"><small>City builder · build your state</small><strong>GEOPOLITICS</strong><span>Build Delhi. Lead India.</span></div>
         </Link>
         <Link to="/rajneeti" className="st-side rj" aria-label="Rajneeti">
           <div className="st-lbl"><small>Indian politics · strategy</small><strong>Rajneeti</strong><span>Build a party. Win 272 seats.</span></div>
@@ -77,10 +77,10 @@ const StudioHome: React.FC = () => {
         </div>
         <div className="st-games">
           <Link className="st-gcard" to="/geopolitics">
-            <img src="/site/gp4.jpg" alt="" loading="lazy" />
-            <span className="st-pill">COMING TO GOOGLE PLAY</span>
+            <img src="/geopolitics/city/card_city.jpg" alt="" loading="lazy" />
+            <span className="st-pill">ON GOOGLE PLAY</span>
             <h2>GeoPolitics</h2>
-            <p>Lead one of 20 countries. 104 cards. Daily missions from the world news.</p>
+            <p>Build your state, fix the traffic, win elections. Real players run the rest of India.</p>
           </Link>
           <Link className="st-gcard" to="/rajneeti">
             <img src="/site/rj_headquarter-builder-screen.jpg" alt="" loading="lazy" />

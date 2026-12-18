@@ -109,3 +109,14 @@
 @media (prefers-reduced-motion: reduce) {
   .cb *, .cb *:before, .cb *:after { animation: none !important; transition: none !important; }
 }
+
+/* The animated logo: as wide as the still one; it settles, then floats like it. */
+.cb-logo-anim { aspect-ratio: 960 / 450; width: 112%; margin: -2% -6% -3%; max-width: none; animation: cb-float 4.5s ease-in-out 5s infinite; }
+/* Coming next: six gold cards, two rows on wide screens. */
+.cb-next { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+.cb-next-card { display: flex; gap: 16px; align-items: flex-start; background: linear-gradient(#3a2208, #24140a); border: 3px solid #6b4010; border-radius: 22px; padding: 20px 22px; }
+.cb-next-card > span { font-size: 40px; line-height: 1; flex: none; }
+.cb-next-card h3 { color: var(--gold); font-size: 24px; margin: 0; }
+.cb-next-card p { margin: 6px 0 0; opacity: .88; line-height: 1.5; }
+.cb-keys { max-width: 900px; margin: 28px auto 0; text-align: center; opacity: .75; line-height: 1.6; font-size: 15px; }
+@media (max-width: 900px) { .cb-next { grid-template-columns: 1fr; } }

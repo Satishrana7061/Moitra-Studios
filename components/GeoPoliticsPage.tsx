@@ -26,6 +26,16 @@ const CARDS = [
   { img: 'card_india', title: 'One India, real players', text: 'Every state is run by a real player. Trade goods, join an alliance and climb the rankings together.' },
 ];
 
+// What comes next (owner, 17 Dec): the whole world, trade and deals, alliances, a players' United Nations and free building.
+const NEXT = [
+  { icon: '🌍', title: 'Build the whole world', text: 'After India come the other countries: the USA, China, the UK, France, Japan, Brazil and more, each run by real players.' },
+  { icon: '🤝', title: 'Trade and deals', text: 'Sell your goods to other states and countries, sign trade deals and grow the strongest economy.' },
+  { icon: '🏛️', title: 'Alliances and summits', text: 'Form your own groups like the G7, G8 or G20 with friends, hold summits and plan together.' },
+  { icon: '🕊️', title: 'Your own United Nations', text: 'Players set up their own United Nations: vote on world rules, settle disputes and keep the peace.' },
+  { icon: '🧱', title: 'Build brick by brick', text: 'Short on time? Place ready-made buildings. Have time? Build your own with blocks, from a house to a parliament or a stadium, alone or with friends.' },
+  { icon: '🗳️', title: 'World politics', text: 'Elections, ministers, laws and diplomacy, from your ward all the way to the world stage.' },
+];
+
 const SHOTS = ['shot1', 'shot2', 'shot3', 'shot4', 'shot5', 'shot6', 'shot7', 'shot8'];
 
 const PlayButton: React.FC<{ big?: boolean }> = ({ big }) => (
@@ -48,14 +58,31 @@ const Clip: React.FC<{ src: string; poster: string; label?: string; className?: 
   return <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />;
 };
 
+// The owner's approved animated logo, cut out so it plays over the sky; it stays on its last frame.
+// Safari cannot show a see-through WebM, so it keeps the still logo with the shine.
+const HeroLogo: React.FC = () => {
+  const [anim] = useState(() => {
+    if (typeof document === 'undefined') return false;
+    const ua = navigator.userAgent;
+    const safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Android|Edg/.test(ua);
+    const v = document.createElement('video');
+    return !safari && v.canPlayType('video/webm; codecs="vp9"') !== '' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+  if (!anim) return (<>
+    <img className="cb-logo" src={`${C}/logo.png`} alt="GeoPolitics" width={1171} height={479} />
+    <i className="cb-shine" aria-hidden="true" />
+  </>);
+  return <video className="cb-logo cb-logo-anim" src={`${C}/logo_anim.webm`} autoPlay muted playsInline preload="auto" aria-label="GeoPolitics" width={960} height={450} />;
+};
+
 const GeoPoliticsPage: React.FC = () => {
   const [trailerOn, setTrailerOn] = useState(false);
   const [big, setBig] = useState<string | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => {
-      const title = 'GeoPolitics | Build your state, lead India | City builder for Android | Moitra Studios';
-      const desc = 'GeoPolitics is a city builder for your phone: run Delhi as its chief minister, build homes, fix the traffic, win elections and lead your state while real players run the rest of India.';
+      const title = 'GeoPolitics: City Builder | Build your city, lead India, then the world | Moitra Studios';
+      const desc = 'GeoPolitics is a free city building and politics strategy game for Android. Build Delhi, fix traffic, win elections and run your state with real players across India. Coming next: the whole world, trade deals, alliances like the G20 and your own United Nations.';
       document.title = title;
       document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
       document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
@@ -78,8 +105,7 @@ const GeoPoliticsPage: React.FC = () => {
       <section className="cb-sky">
         <i className="cb-cloud c1" /><i className="cb-cloud c2" /><i className="cb-cloud c3" /><i className="cb-cloud c4" />
         <div className="cb-logo-wrap">
-          <img className="cb-logo" src={`${C}/logo.png`} alt="GeoPolitics" width={1171} height={479} />
-          <i className="cb-shine" aria-hidden="true" />
+          <HeroLogo />
         </div>
         <h1 className="cb-tag">BUILD YOUR STATE. LEAD INDIA.</h1>
         <p className="cb-sub">A city builder for your phone. Start with a village by the Yamuna and grow it into a glowing capital.</p>
@@ -127,6 +153,22 @@ const GeoPoliticsPage: React.FC = () => {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="cb-sec" id="coming-next">
+          <h2>INDIA FIRST, THEN THE WORLD</h2>
+          <p className="cb-lead">GeoPolitics starts in Delhi and keeps growing. Here is what is coming to the game.</p>
+          <div className="cb-next">
+            {NEXT.map(n => (
+              <article key={n.title} className="cb-next-card">
+                <span aria-hidden="true">{n.icon}</span>
+                <div><h3>{n.title}</h3><p>{n.text}</p></div>
+              </article>
+            ))}
+          </div>
+          <p className="cb-keys">A city builder, nation builder and world building strategy game: grow a city from a village, run a state, win elections,
+            trade with other players, form alliances and play world politics with friends. Like a mix of city simulation, empire building and
+            political strategy, made for your Android phone and free to play.</p>
         </section>
 
         <section className="cb-sec">

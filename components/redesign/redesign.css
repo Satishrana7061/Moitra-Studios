@@ -82,26 +82,30 @@
 .st-split { position: relative; height: clamp(320px, 52vw, 600px); overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; }
 /* Each half is its own layer, Rajneeti above GeoPolitics, so a half's title never shows over the other half. */
 .st-side { position: absolute; inset: 0; isolation: isolate; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(18px, 3vw, 40px); color: #fff; text-decoration: none; }
-.st-side.gp { background: #1b6fb0 url(/geopolitics/city/home_side.jpg) 50% 40% / cover; }
+.st-side.gp { background: #1b6fb0 url(/geopolitics/world/side.jpg) 50% 40% / cover; }
 .st-side.gp::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4,17,27,.95), rgba(4,17,27,.2) 60%); }
 /* White text here: the Rajneeti page's own .rj rule (dark ink) also matches this half. */
 .st-side.rj { color: #fff; font-family: var(--f-body); z-index: 2; background: #ffd9a8 url(/site/rj_play-screen.jpg) 60% center / cover; clip-path: inset(0 0 0 var(--cut, 55%)); }
 .st-side.rj::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(42,20,6,.92), rgba(42,20,6,.05) 60%); }
-.st-lbl { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; max-width: 440px; }
+.st-lbl { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
 .st-side.rj .st-lbl { margin-left: auto; text-align: right; align-items: flex-end; }
-.st-lbl small { font: 600 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+.st-lbl small { text-shadow: 0 1px 6px rgba(0,0,0,.9); font: 600 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
 .st-lbl strong { font: 800 clamp(28px, 5vw, 60px)/.95 var(--f-display); letter-spacing: -.02em; }
-.st-side.gp strong { font-family: var(--f-game); font-weight: 900; letter-spacing: .02em; }
+.st-side.gp strong .living-logo { width: clamp(220px, 40vw, 620px); filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
 .st-side.rj strong { font-family: var(--f-rj); }
 .st-lbl span { font-size: 15px; opacity: .9; }
-@media (max-width: 700px) {
-  /* On a phone the two labels sit at opposite corners so the seam never cuts through one. */
-  .st-split { height: 118vw; }
-  .st-side.gp { justify-content: flex-start; }
-  .st-lbl { max-width: 62vw; }
-}
 .st-seam { position: absolute; top: 0; bottom: 0; left: var(--cut, 55%); width: 2px; background: var(--st-accent); z-index: 3; transform: translateX(-1px); pointer-events: none; }
 .st-seam::after { content: "\21C6"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; background: var(--st-accent); color: #1a1006; display: grid; place-items: center; font: 700 17px/1 var(--f-body); }
+@media (max-width: 700px) {
+  /* On a phone the two games stand under each other, so the living logo has the whole width. */
+  .st-split { height: auto; cursor: default; }
+  .st-side { position: relative; inset: auto; }
+  .st-side.gp { min-height: 112vw; justify-content: flex-end; }
+  .st-side.rj { min-height: 72vw; clip-path: none; }
+  .st-side.gp strong .living-logo { width: calc(100vw - 36px); margin-block: 4px; }
+  .st-seam { display: none; }
+  .st-lbl { max-width: none; }
+}
 .st-ticker { border-block: 1px solid var(--st-rule); overflow: hidden; white-space: nowrap; font: 500 13px/1 var(--f-mono); color: #d9cfc1; }
 .st-ticker div { display: inline-block; padding: 13px 0; animation: rd-tick 48s linear infinite; }
 .st-ticker b { color: var(--st-accent); font-weight: 600; margin-inline: 22px 8px; }
@@ -110,6 +114,7 @@
 .st-thesis h1 { font: 800 clamp(32px, 4.6vw, 58px)/1 var(--f-display); margin: 0; letter-spacing: -.025em; text-wrap: balance; }
 .st-thesis h1 em { font-style: normal; color: var(--st-accent); }
 .st-thesis p { margin: 0; color: var(--st-dim); max-width: 46ch; font-size: 16px; line-height: 1.6; }
+.st-gamelogo .living-logo { width: min(300px, 74vw); filter: drop-shadow(0 5px 12px rgba(0,0,0,.5)); }
 .st-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding-block: 12px 64px; }
 .st-gcard { position: relative; border-radius: 16px; overflow: hidden; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; color: #fff; text-decoration: none; }
 .st-gcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
@@ -118,7 +123,7 @@
 .st-gcard > *:not(img) { position: relative; z-index: 1; }
 .st-gcard h2 { margin: 0; font: 800 28px/1.05 var(--f-display); }
 .st-gcard p { margin: 6px 0 0; font-size: 14px; opacity: .88; max-width: 44ch; }
-.st-pill { align-self: flex-start; font: 600 10px/1 var(--f-mono); letter-spacing: .12em; padding: 6px 9px; border-radius: 999px; background: rgba(255,255,255,.16); margin-bottom: 10px; }
+.st-pill { align-self: flex-start; font: 600 10px/1 var(--f-mono); letter-spacing: .12em; padding: 6px 9px; border-radius: 999px; background: rgba(8,10,16,.72); margin-bottom: 10px; }
 .st-links { display: flex; flex-wrap: wrap; gap: 18px 26px; padding-block: 22px 40px; border-top: 1px solid var(--st-rule); font-size: 13px; color: #8d857b; }
 .st-links a { color: inherit; text-decoration: none; }
 .st-links a:hover { color: var(--st-ink); }

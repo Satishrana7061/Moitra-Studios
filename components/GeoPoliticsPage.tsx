@@ -1,212 +1,206 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { STUDIO_INFO } from '../constants';
-import './redesign/city.css';
+import LivingLogo from './LivingLogo';
+import './redesign/world.css';
 
-// GeoPolitics, the city builder (owner's pick, 17 Dec 2026: option C's bright sky on top, option A's festival gold
-// below). The card game's page is retired while that game waits. Pictures and videos come from the game itself
-// (MakingOfIndia repo, picture maker); everything lives in /public/geopolitics/city.
+// GeoPolitics, the city builder. Redesigned 29 Dec 2026 (owner): every picture shows something different, and the page
+// moves like the game does. Films and pictures come from the game itself (MakingOfIndia repo, FilmMaker.cs); they live in
+// /public/geopolitics/world. The logo is made by Tools/make_web_logo.py there.
 
-const C = '/geopolitics/city';
+const C = '/geopolitics/world';
+// Turn to true on the day the game is live on Google Play: every button then leads to the store.
+const LIVE = false;
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.geopolitics';
 
-const CLIPS = [
-  { id: 'village', title: 'Day 1: a village', line: 'Small houses, a farm and a brick kiln by the Yamuna.' },
-  { id: 'build', title: 'Builders at work', line: 'Scaffolds go up, workers hammer, the building pops in.' },
-  { id: 'traffic', title: 'Rush hour', line: 'Roads jam as Delhi grows; the lights turn red and green.' },
-  { id: 'night', title: 'Diwali night', line: 'Lamps on every roof and fireworks over the city.' },
+export const PAGE_TITLE = 'GeoPolitics: City Builder | Build a city in any country, win elections, lead your nation';
+export const PAGE_DESC = 'GeoPolitics is a free 3D city building and politics game for Android. Start in 195 countries and 368 real cities, draw your own roads, flyovers, metro, railways and canals, win elections and trade with the world. Play offline or online.';
+
+const CITIES = [
+  { id: 'paris', flag: 'fr', city: 'Paris', land: 'France', see: 'Eiffel Tower' },
+  { id: 'newyork', flag: 'us', city: 'New York', land: 'United States', see: 'Statue of Liberty' },
+  { id: 'hyderabad', flag: 'in', city: 'Hyderabad', land: 'India', see: 'Charminar' },
+  { id: 'rome', flag: 'it', city: 'Rome', land: 'Italy', see: 'Colosseum' },
+  { id: 'beijing', flag: 'cn', city: 'Beijing', land: 'China', see: 'Forbidden City' },
+  { id: 'london', flag: 'gb', city: 'London', land: 'United Kingdom', see: 'Houses of Parliament' },
+  { id: 'mysuru', flag: 'in', city: 'Mysuru', land: 'India', see: 'Mysore Palace' },
+  { id: 'berlin', flag: 'de', city: 'Berlin', land: 'Germany', see: 'Brandenburg Gate' },
+  { id: 'sanfrancisco', flag: 'us', city: 'San Francisco', land: 'United States', see: 'Golden Gate Bridge' },
+  { id: 'jaipur', flag: 'in', city: 'Jaipur', land: 'India', see: 'Hawa Mahal' },
+  { id: 'moscow', flag: 'ru', city: 'Moscow', land: 'Russia', see: 'Spasskaya Tower' },
+  { id: 'mumbai', flag: 'in', city: 'Mumbai', land: 'India', see: 'Gateway of India' },
 ];
 
-const CARDS = [
-  { img: 'card_city', title: 'A city that lives', text: 'People walk to work, autos, buses and trains fill the roads, and every street has its own life.' },
-  { img: 'card_traffic', title: 'Fix the traffic', text: 'Jams grow at rush hour. Lay roads, open bus depots and Metro stations, and watch the traffic flow again.' },
-  { img: 'card_police', title: 'Keep Delhi safe', text: 'Police catch the thief, fire engines and ambulances race to the call. A ward without a station suffers.' },
-  { img: 'card_vote', title: 'Win elections', text: 'Your ward MLAs ask for what their people need. Pass laws, hold rallies and win the vote.' },
-  { img: 'card_map', title: 'See every ward', text: 'Fifteen map views: traffic, water, health, crime, air and more, green where it is good, red where it needs you.' },
-  { img: 'card_india', title: 'One India, real players', text: 'Every state is run by a real player. Trade goods, join an alliance and climb the rankings together.' },
+const BUILD = [
+  { id: 'fly', title: 'Lift it with a flyover', text: 'The crossing is jammed. Send the traffic over it.' },
+  { id: 'metro', title: 'Join wards by Metro', text: 'Drag from one ward to the next. Trains start running.' },
+  { id: 'rail', title: 'Lay a railway', text: 'Add platforms, a footbridge and a station with your ward’s name.' },
+  { id: 'canal', title: 'Bring water by canal', text: 'Dig from the river to the farms that need it.' },
 ];
 
-// What comes next (owner, 17 Dec): the whole world, trade and deals, alliances, a players' United Nations and free building.
-const NEXT = [
-  { icon: '🌍', title: 'Build the whole world', text: 'After India come the other countries: the USA, China, the UK, France, Japan, Brazil and more, each run by real players.' },
-  { icon: '🤝', title: 'Trade and deals', text: 'Sell your goods to other states and countries, sign trade deals and grow the strongest economy.' },
-  { icon: '🏛️', title: 'Alliances and summits', text: 'Form your own groups like the G7, G8 or G20 with friends, hold summits and plan together.' },
-  { icon: '🕊️', title: 'Your own United Nations', text: 'Players set up their own United Nations: vote on world rules, settle disputes and keep the peace.' },
-  { icon: '🧱', title: 'Build brick by brick', text: 'Short on time? Place ready-made buildings. Have time? Build your own with blocks, from a house to a parliament or a stadium, alone or with friends.' },
-  { icon: '🗳️', title: 'World politics', text: 'Elections, ministers, laws and diplomacy, from your ward all the way to the world stage.' },
+const LIFE = [
+  { id: 'street', title: 'Everyone is going somewhere', text: 'People walk to work, buses stop, taxis turn, and rush hour is real.', big: true },
+  { id: 'night', title: 'Lights on at dusk', text: 'Windows, street lamps and headlights, all at once.' },
+  { id: 'snow', title: 'Winter comes', text: 'Snow in Moscow, fog in Delhi, sun in Sydney.' },
+  { id: 'flood', title: 'The rain does not stop', text: 'Pumps on, boats out, and mud to clean up after.' },
+  { id: 'fest', title: 'Festivals on their real dates', text: 'The city dresses up when the calendar says so.' },
 ];
 
-const SHOTS = ['shot1', 'shot2', 'shot3', 'shot4', 'shot5', 'shot6', 'shot7', 'shot8'];
+const POWER = [
+  { id: 'vote', title: 'Win the election', text: 'Your councillors ask for water, power, schools and clean streets. On voting day, people remember who listened.' },
+  { id: 'trade', title: 'Trade with the world', text: 'Ship what you make, buy what you lack, join an alliance and vote in the United Nations hall.' },
+  { id: 'base', title: 'Keep your country safe', text: 'Build an army, a navy, an air force and a cyber centre, and be ready before the warning comes.' },
+];
 
-const PlayButton: React.FC<{ big?: boolean }> = ({ big }) => (
-  <a className={`cb-btn gold${big ? ' big' : ''}`} href={PLAY_URL} target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19l10-9.5z" /><path d="M14 12l3.5 3.4L21 13.6c.8-.5.8-1.6 0-2.1l-3.5-1.9z" opacity=".75" /></svg>
-    GET IT ON GOOGLE PLAY
-  </a>
-);
+const ASK = [
+  { q: 'Is GeoPolitics free?', a: 'Yes. You watch an ad only when you choose to, for a reward. Packs of bricks can be bought, but you never need them.' },
+  { q: 'Can I play offline?', a: 'Yes. Your city works without internet, and is saved online the next time you are connected.' },
+  { q: 'Can I play as my own country?', a: 'Almost certainly: 195 countries are in the game, with 368 real cities. In India you lead one of 36 states and union territories.' },
+  { q: 'Can I build roads anywhere?', a: 'Yes. Start with your finger wherever you like and drag. Streets, roads and wide roads follow your finger, and new plots open beside them.' },
+  { q: 'Which phones does it run on?', a: 'Android phones and tablets with Android 7.1 or newer.' },
+];
 
-// A video that plays only while on screen (saves phone data and battery), muted and looping.
-const Clip: React.FC<{ src: string; poster: string; label?: string; className?: string }> = ({ src, poster, label, className }) => {
+const Play: React.FC<{ light?: boolean }> = ({ light }) => LIVE
+  ? <a className={`gw-btn${light ? ' light' : ''}`} href={PLAY_URL} target="_blank" rel="noopener noreferrer"><Tri />Get it on Google Play</a>
+  : <span className={`gw-btn soon${light ? ' light' : ''}`}><Tri />Coming to Google Play</span>;
+const Tri = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 1.2 1.3 1.9 2.3 1.3l12.3-7.8c1-.6 1-2 0-2.6L8.3 2.9C7.3 2.3 6 3 6 4.2z" /></svg>;
+
+// A film that plays only while it is on screen (saves data and battery): muted, looping, with a still first.
+const Film: React.FC<{ id: string; label: string; tall?: boolean; eager?: boolean }> = ({ id, label, tall, eager }) => {
   const ref = useRef<HTMLVideoElement>(null);
+  const [name] = useState(() => tall && typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches ? `${id}_tall` : id);
+  const [near, setNear] = useState(!!eager);
+  const inView = useRef(false);
   useEffect(() => {
     const v = ref.current;
-    if (!v || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.35 });
-    io.observe(v);
-    return () => io.disconnect();
+    if (!v || !('IntersectionObserver' in window)) { setNear(true); return; }
+    // The picture is fetched a screen ahead, the film only when it is looked at.
+    const soon = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); soon.disconnect(); } }, { rootMargin: '700px 0px' });
+    soon.observe(v);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io = still ? null : new IntersectionObserver(([e]) => { inView.current = e.isIntersecting; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.25 });
+    io?.observe(v);
+    return () => { soon.disconnect(); io?.disconnect(); };
   }, []);
-  return <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />;
+  useEffect(() => { if (near && inView.current) ref.current?.play().catch(() => {}); }, [near]);   // jumped straight here
+  return <video ref={ref} src={near ? `${C}/${name}.mp4` : undefined} poster={near ? `${C}/${name}.jpg` : undefined} muted loop playsInline preload={eager ? 'auto' : 'none'} aria-label={label} />;
 };
 
-// The owner's approved animated logo, cut out so it plays over the sky; it stays on its last frame.
-// Safari cannot show a see-through WebM, so it keeps the still logo with the shine.
-const HeroLogo: React.FC = () => {
-  const [anim] = useState(() => {
-    if (typeof document === 'undefined') return false;
-    const ua = navigator.userAgent;
-    const safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Android|Edg/.test(ua);
-    const v = document.createElement('video');
-    return !safari && v.canPlayType('video/webm; codecs="vp9"') !== '' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
-  if (!anim) return (<>
-    <img className="cb-logo" src={`${C}/logo.png`} alt="GeoPolitics" width={1171} height={479} />
-    <i className="cb-shine" aria-hidden="true" />
-  </>);
-  return <video className="cb-logo cb-logo-anim" src={`${C}/logo_anim.webm`} autoPlay muted playsInline preload="auto" aria-label="GeoPolitics" width={960} height={450} />;
-};
+const Head: React.FC<{ children: React.ReactNode; sub?: string }> = ({ children, sub }) => (
+  <header className="gw-head"><h2><span>{children}</span></h2>{sub && <p>{sub}</p>}</header>
+);
 
 const GeoPoliticsPage: React.FC = () => {
-  const [trailerOn, setTrailerOn] = useState(false);
-  const [big, setBig] = useState<string | null>(null);
+  const [at, setAt] = useState(0);
+  const [touched, setTouched] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => {
-      const title = 'GeoPolitics: City Builder | Build your city, lead India, then the world | Moitra Studios';
-      const desc = 'GeoPolitics is a free city building and politics strategy game for Android. Build Delhi, fix traffic, win elections and run your state with real players across India. Coming next: the whole world, trade deals, alliances like the G20 and your own United Nations.';
-      document.title = title;
-      document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
-      document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
-      document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
+      document.title = PAGE_TITLE;
+      document.querySelector('meta[name="description"]')?.setAttribute('content', PAGE_DESC);
+      document.querySelector('meta[property="og:title"]')?.setAttribute('content', PAGE_TITLE);
+      document.querySelector('meta[property="og:description"]')?.setAttribute('content', PAGE_DESC);
       document.querySelector('meta[property="og:image"]')?.setAttribute('content', `https://moitrastudios.com${C}/og.jpg`);
     }, 0);
     return () => clearTimeout(t);
   }, []);
 
+  // The cities change by themselves until the visitor picks one.
   useEffect(() => {
-    if (!big) return;
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setBig(null); };
-    window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
-  }, [big]);
+    if (touched || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setAt(i => (i + 1) % CITIES.length), 3800);
+    return () => clearInterval(t);
+  }, [touched]);
 
+  // A picture is fetched one step ahead, stays once it is here, and only takes over when it has loaded: never a gap.
+  const [shown, setShown] = useState(0);
+  const here = useRef<Set<number>>(new Set());
+  const wanted = useRef<Set<number>>(new Set());
+  wanted.current.add(at);
+  wanted.current.add((at + 1) % CITIES.length);
+  useEffect(() => { if (here.current.has(at)) setShown(at); }, [at]);
+
+  const now = CITIES[shown];   // the name goes with the picture on the stage, not with the one still on its way
   return (
-    <div className="cb w-full flex-1">
-      {/* Bright sky: the logo, the buttons and the game in three phones (option C). */}
-      <section className="cb-sky">
-        <i className="cb-cloud c1" /><i className="cb-cloud c2" /><i className="cb-cloud c3" /><i className="cb-cloud c4" />
-        <div className="cb-logo-wrap">
-          <HeroLogo />
-        </div>
-        <h1 className="cb-tag">BUILD YOUR STATE. LEAD INDIA.</h1>
-        <p className="cb-sub">A city builder for your phone. Start with a village by the Yamuna and grow it into a glowing capital.</p>
-        <div className="cb-row">
-          <PlayButton />
-          <button className="cb-btn white" onClick={() => { setTrailerOn(true); document.getElementById('trailer')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>▶ WATCH THE TRAILER</button>
-        </div>
-        <div className="cb-phones">
-          <div className="cb-phone side"><img src={`${C}/phone_left.jpg`} alt="A small Delhi ward on day one" /></div>
-          <div className="cb-phone mid"><Clip src={`${C}/hero.mp4`} poster={`${C}/hero.jpg`} label="Delhi growing in GeoPolitics" /></div>
-          <div className="cb-phone side"><img src={`${C}/phone_right.jpg`} alt="The Metro and towers in a grown ward" /></div>
+    <div className="gw w-full flex-1">
+      <section className="gw-hero">
+        <div className="gw-hero-film"><Film id="hero" label="A city with a flyover, buses and people in GeoPolitics" tall eager /></div>
+        <i className="gw-cloud a" /><i className="gw-cloud b" /><i className="gw-cloud c" />
+        <div className="gw-hero-in">
+          <div className="gw-logo">
+            <LivingLogo eager />
+          </div>
+          <h1>Build a city in any country on Earth</h1>
+          <p>Draw the roads. Run the trains. Win the vote.</p>
+          <Play />
+          <small>Free for Android. Plays offline.</small>
         </div>
       </section>
 
-      {/* Festival gold: the trailer, the short videos and the cards (option A). */}
-      <div className="cb-gold">
-        <section className="cb-sec" id="trailer">
-          <h2>WATCH DELHI GROW</h2>
-          <p className="cb-lead">From one small house to Metro lines, towers and Diwali lights. Every building goes up with workers, scaffolds and a pop.</p>
-          <div className="cb-trailer">
-            {trailerOn
-              ? <video src={`${C}/trailer.mp4`} poster={`${C}/trailer.jpg`} controls autoPlay playsInline />
-              : <button className="cb-trailer-poster" onClick={() => setTrailerOn(true)} aria-label="Play the GeoPolitics trailer">
-                  <img src={`${C}/trailer.jpg`} alt="" /><span className="cb-play" /><em>TRAILER</em>
-                </button>}
+      <section className="gw-band sea">
+        <Head sub="195 countries. 368 real cities. In India, all 36 states and union territories.">Where will you build?</Head>
+        <div className="gw-pick">
+          <div className="gw-stage" role="img" aria-label={`${now.see}, ${now.city}, in GeoPolitics`}>
+            {CITIES.map((c, i) => <img key={c.id} className={i === shown ? 'on' : ''} src={wanted.current.has(i) ? `${C}/city_${c.id}.jpg` : undefined} alt="" onLoad={() => { here.current.add(i); if (i === at) setShown(i); }} />)}
+            <div className="gw-name"><img src={`${C}/flags/${now.flag}.png`} alt="" /><div><b>{now.city}</b><span>{now.see}</span></div></div>
           </div>
-          <div className="cb-clips">
-            {CLIPS.map(c => (
-              <figure key={c.id} className="cb-clip">
-                <Clip src={`${C}/clip_${c.id}.mp4`} poster={`${C}/clip_${c.id}.jpg`} label={c.title} />
-                <figcaption><b>{c.title}</b><span>{c.line}</span></figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
-        <section className="cb-sec">
-          <h2>RUN IT YOUR WAY</h2>
-          <p className="cb-lead">Feed your people, keep the water running, ease the traffic and win their votes.</p>
-          <div className="cb-cards">
-            {CARDS.map(c => (
-              <article key={c.img} className="cb-card">
-                <img src={`${C}/${c.img}.jpg`} alt={c.title} loading="lazy" />
-                <div><h3>{c.title}</h3><p>{c.text}</p></div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="cb-sec" id="coming-next">
-          <h2>INDIA FIRST, THEN THE WORLD</h2>
-          <p className="cb-lead">GeoPolitics starts in Delhi and keeps growing. Here is what is coming to the game.</p>
-          <div className="cb-next">
-            {NEXT.map(n => (
-              <article key={n.title} className="cb-next-card">
-                <span aria-hidden="true">{n.icon}</span>
-                <div><h3>{n.title}</h3><p>{n.text}</p></div>
-              </article>
-            ))}
-          </div>
-          <p className="cb-keys">A city builder, nation builder and world building strategy game: grow a city from a village, run a state, win elections,
-            trade with other players, form alliances and play world politics with friends. Like a mix of city simulation, empire building and
-            political strategy, made for your Android phone and free to play.</p>
-        </section>
-
-        <section className="cb-sec">
-          <h2>FROM THE GAME</h2>
-          <p className="cb-lead">Tap a picture to see it full size.</p>
-          <div className="cb-shots">
-            {SHOTS.map((s, i) => (
-              <button key={s} onClick={() => setBig(s)} aria-label={`Open picture ${i + 1}`}>
-                <img src={`${C}/${s}_s.jpg`} alt={`GeoPolitics picture ${i + 1}`} loading="lazy" />
+          <div className="gw-chips" role="group" aria-label="Choose a city">
+            {CITIES.map((c, i) => (
+              <button key={c.id} className={i === at ? 'on' : ''} aria-pressed={i === at} onClick={() => { setAt(i); setTouched(true); }}>
+                <img src={`${C}/flags/${c.flag}.png`} alt="" loading="lazy" /><span>{c.city}</span>
               </button>
             ))}
           </div>
-        </section>
-
-        <section className="cb-cta">
-          <img className="cb-logo small" src={`${C}/logo.png`} alt="GeoPolitics" loading="lazy" />
-          <p>Free to play on Android. Plays offline; your city is saved online when you are connected.</p>
-          <PlayButton big />
-        </section>
-
-        <section className="cb-sec cb-info" id="player-information">
-          <h2>Player information</h2>
-          <ul>
-            <li><a href="/privacy.html">Privacy Policy</a>: what GeoPolitics collects and why (see "GeoPolitics city builder").</li>
-            <li><Link to="/terms-of-service">Terms of Service</Link>: the rules for playing and buying in GeoPolitics.</li>
-            <li><strong>Delete your account and data:</strong> in the game open Settings › Account › Delete account, or email <span className="select-all">{STUDIO_INFO.email}</span> with your state and room.</li>
-            <li><strong>Support:</strong> <span className="select-all">{STUDIO_INFO.email}</span></li>
-            <li className="cb-credit">Map data: DataMeet India community, CC BY 2.5 IN. 3D art: Kenney (CC0).</li>
-          </ul>
-        </section>
-      </div>
-
-      {big && (
-        <div className="cb-big" role="dialog" aria-label="Picture" onClick={() => setBig(null)}>
-          <img src={`${C}/${big}.jpg`} alt="" />
-          <button aria-label="Close">✕</button>
         </div>
-      )}
+      </section>
+
+      <section className="gw-band grass">
+        <Head sub="No ready-made roads and no marked lines. Put your finger down where the road should start.">You draw the city</Head>
+        <figure className="gw-wide"><Film id="road" label="A finger draws a road and new plots open beside it" /></figure>
+        <div className="gw-four">
+          {BUILD.map(b => <figure key={b.id} className="gw-card"><Film id={b.id} label={b.title} /><figcaption><h3>{b.title}</h3><p>{b.text}</p></figcaption></figure>)}
+        </div>
+      </section>
+
+      <section className="gw-band night">
+        <Head sub="Houses fill, shops open, roads wear out. Leave it for a day and there is something new to look at.">Then it comes alive</Head>
+        <div className="gw-life">
+          {LIFE.map(b => <figure key={b.id} className={`gw-card${b.big ? ' big' : ''}`}><Film id={b.id} label={b.title} /><figcaption><h3>{b.title}</h3><p>{b.text}</p></figcaption></figure>)}
+        </div>
+      </section>
+
+      <section className="gw-match">
+        <Film id="match" label="A full stadium on match day" />
+        <div><h2>It’s match day</h2><p>Fill the stadium, then get every fan home again by bus, car and Metro.</p></div>
+      </section>
+
+      <section className="gw-band blue">
+        <Head sub="You start as the head of one city. How far you go is up to your voters.">Run it, or lose it</Head>
+        <div className="gw-power">
+          {POWER.map(b => <article key={b.id}><img src={`${C}/${b.id}.jpg`} alt={b.title} loading="lazy" width={1280} height={720} /><div><h3>{b.title}</h3><p>{b.text}</p></div></article>)}
+        </div>
+      </section>
+
+      <section className="gw-band sand">
+        <Head>Good to know</Head>
+        <dl className="gw-ask">{ASK.map(x => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}</dl>
+      </section>
+
+      <section className="gw-end">
+        <Film id="dusk" label="Paris at night" />
+        <div><LivingLogo night /><p>Your first road is waiting.</p><Play light /></div>
+      </section>
+
+      <section className="gw-info" id="player-information">
+        <h2>Player information</h2>
+        <ul>
+          <li><a href="/privacy.html">Privacy Policy</a>: what GeoPolitics collects and why (see “GeoPolitics city builder”).</li>
+          <li><Link to="/terms-of-service">Terms of Service</Link>: the rules for playing and buying in GeoPolitics.</li>
+          <li><strong>Delete your account and data:</strong> in the game open Settings › Account › Delete account, or email <span className="select-all">{STUDIO_INFO.email}</span> with your state or country and room.</li>
+          <li><strong>Support:</strong> <span className="select-all">{STUDIO_INFO.email}</span></li>
+        </ul>
+        <p>Maps: Natural Earth. India: DataMeet India community, CC BY 2.5 IN. 3D art: Kenney (CC0). People seen close up: Microsoft Rocketbox (MIT). Flags: Wikimedia Commons. All pictures and films are from the game.</p>
+      </section>
     </div>
   );
 };

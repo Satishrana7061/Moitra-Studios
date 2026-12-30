@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { STUDIO_INFO } from '../constants';
 import './redesign/redesign.css';
 import MoitraSeal from './redesign/MoitraSeal';
+import LivingLogo from './LivingLogo';
 
 // The studio's front page (redesign approved 28 Oct 2026): both games in one hero, split by a
 // seam the visitor can drag; a news strip; then what the studio is and a card for each game.
 const GP_TICKER = [
-  ['GEOPOLITICS', 'Delhi opens its first Metro line - rush-hour jams ease in three wards'],
-  ['DELHI', 'Diwali lights up 70 wards tonight'],
+  ['GEOPOLITICS', 'Tokyo opens a new railway station, and the platforms are full by eight'],
+  ['ROME', 'A new flyover clears the evening jam at the old crossing'],
+  ['MUMBAI', 'Stadium full tonight, last Metro held for the fans'],
   ['INDIA ROOM', '36 states, 36 real chief ministers - trade, help and race to the top'],
 ];
 
@@ -20,9 +22,9 @@ const StudioHome: React.FC = () => {
     // After the site-wide default (App's useSEO runs after this page's effects on first load).
     const t = setTimeout(() => {
       document.title = 'Moitra Studios | GeoPolitics and Rajneeti strategy games';
-      document.querySelector('meta[name="description"]')?.setAttribute('content', 'Moitra Studios makes strategy games about how power works: GeoPolitics, the city builder where you build your state and lead India, and Rajneeti, the Indian election strategy game.');
+      document.querySelector('meta[name="description"]')?.setAttribute('content', 'Moitra Studios makes strategy games about how power works: GeoPolitics, the city builder where you draw the roads, run the trains and win the vote in any of 195 countries, and Rajneeti, the Indian election strategy game.');
       document.querySelector('meta[property="og:title"]')?.setAttribute('content', 'Moitra Studios | GeoPolitics and Rajneeti strategy games');
-      document.querySelector('meta[property="og:description"]')?.setAttribute('content', 'Moitra Studios makes strategy games about how power works: GeoPolitics, the city builder where you build your state and lead India, and Rajneeti, the Indian election strategy game.');
+      document.querySelector('meta[property="og:description"]')?.setAttribute('content', 'Moitra Studios makes strategy games about how power works: GeoPolitics, the city builder where you draw the roads, run the trains and win the vote in any of 195 countries, and Rajneeti, the Indian election strategy game.');
     }, 0);
     return () => clearTimeout(t);
   }, []);
@@ -49,7 +51,7 @@ const StudioHome: React.FC = () => {
     el.addEventListener('pointerdown', down);
     window.addEventListener('pointerup', up);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const drift = (t: number) => { if (t - userAt > 2500) set(50 + Math.sin(t / 2600) * 18); raf = requestAnimationFrame(drift); };
+      const drift = (t: number) => { if (t - userAt > 2500) set(59 + Math.sin(t / 2600) * 9); raf = requestAnimationFrame(drift); };
       raf = requestAnimationFrame(drift);
     }
     return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); el.removeEventListener('pointerdown', down); window.removeEventListener('pointerup', up); };
@@ -61,7 +63,7 @@ const StudioHome: React.FC = () => {
     <div className="rd-page st w-full flex-1">
       <div className="st-split" ref={split} style={{ ['--cut' as string]: '55%' } as React.CSSProperties}>
         <Link to="/geopolitics" className="st-side gp" aria-label="GeoPolitics">
-          <div className="st-lbl"><small>City builder · build your state</small><strong>GEOPOLITICS</strong><span>Build Delhi. Lead India.</span></div>
+          <div className="st-lbl"><small>City builder · 195 countries</small><strong><LivingLogo eager tap={false} /></strong><span>Draw the roads. Win the vote.</span></div>
         </Link>
         <Link to="/rajneeti" className="st-side rj" aria-label="Rajneeti">
           <div className="st-lbl"><small>Indian politics · strategy</small><strong>Rajneeti</strong><span>Build a party. Win 272 seats.</span></div>
@@ -77,10 +79,10 @@ const StudioHome: React.FC = () => {
         </div>
         <div className="st-games">
           <Link className="st-gcard" to="/geopolitics">
-            <img src="/geopolitics/city/card_city.jpg" alt="" loading="lazy" />
-            <span className="st-pill">ON GOOGLE PLAY</span>
-            <h2>GeoPolitics</h2>
-            <p>Build your state, fix the traffic, win elections. Real players run the rest of India.</p>
+            <img src="/geopolitics/world/card.jpg" alt="" loading="lazy" />
+            <span className="st-pill">COMING TO GOOGLE PLAY</span>
+            <h2 className="st-gamelogo" aria-label="GeoPolitics"><LivingLogo tap={false} /></h2>
+            <p>Build a city in any country: roads, flyovers, metro, railways and stadiums. Then win the election.</p>
           </Link>
           <Link className="st-gcard" to="/rajneeti">
             <img src="/site/rj_headquarter-builder-screen.jpg" alt="" loading="lazy" />

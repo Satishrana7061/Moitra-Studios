@@ -11,10 +11,10 @@ const routes = [
 ];
 const META = {
   geopolitics: {
-    title: 'GeoPolitics: City Builder | Build your city, lead India, then the world',
-    desc: 'GeoPolitics is a free city building and politics strategy game for Android. Build Delhi, fix traffic, win elections and run your state with real players across India. Coming next: the whole world, trade deals, alliances like the G20 and your own United Nations.',
-    image: 'https://moitrastudios.com/geopolitics/city/og.jpg',
-    keys: 'GeoPolitics, city builder, city building game, India city builder, Delhi, strategy game, politics game, election game, nation building, world building, empire builder, trade game, alliances, G20, G7, United Nations game, multiplayer strategy, Android, free to play, Moitra Studios',
+    title: 'GeoPolitics: City Builder | Build a city in any country, win elections, lead your nation',
+    desc: 'GeoPolitics is a free 3D city building and politics game for Android. Start in 195 countries and 368 real cities, draw your own roads, flyovers, metro, railways and canals, win elections and trade with the world. Play offline or online.',
+    image: 'https://moitrastudios.com/geopolitics/world/og.jpg',
+    keys: 'GeoPolitics, city builder, city building game, 3D city builder, offline city builder, build roads game, metro game, train station game, flyover, traffic game, city simulator, India city builder, politics game, election game, strategy game, nation building, world building, trade game, alliances, United Nations game, multiplayer strategy, Android, free to play, Moitra Studios',
   },
 };
 const index = path.join('dist', 'index.html');

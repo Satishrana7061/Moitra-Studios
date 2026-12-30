@@ -1,0 +1,6 @@
+/* The living logo: the still picture holds the place, the canvas covers it with a little free room round it. */
+.living-logo { position: relative; display: block; width: 100%; aspect-ratio: 1720 / 712; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.living-logo img { display: block; width: 100% !important; height: 100% !important; opacity: 1; transition: opacity .25s .2s; }
+.living-logo canvas { position: absolute; opacity: 0; transition: opacity .25s; pointer-events: none; max-width: none; }
+.living-logo.on canvas { opacity: 1; }
+.living-logo.on img { opacity: 0; }

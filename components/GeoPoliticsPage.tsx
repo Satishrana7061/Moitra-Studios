@@ -60,7 +60,7 @@ const ASK = [
 
 const Play: React.FC<{ light?: boolean }> = ({ light }) => LIVE
   ? <a className={`gw-btn${light ? ' light' : ''}`} href={PLAY_URL} target="_blank" rel="noopener noreferrer"><Tri />Get it on Google Play</a>
-  : <span className={`gw-btn soon${light ? ' light' : ''}`}><Tri />Coming to Google Play</span>;
+  : <span className={`gw-btn soon${light ? ' light' : ''}`}><Tri />Out 10 January on Google Play</span>;
 const Tri = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 1.2 1.3 1.9 2.3 1.3l12.3-7.8c1-.6 1-2 0-2.6L8.3 2.9C7.3 2.3 6 3 6 4.2z" /></svg>;
 
 // A film that plays only while it is on screen (saves data and battery): muted, looping, with a still first.

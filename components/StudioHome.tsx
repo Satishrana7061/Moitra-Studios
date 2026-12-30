@@ -80,7 +80,7 @@ const StudioHome: React.FC = () => {
         <div className="st-games">
           <Link className="st-gcard" to="/geopolitics">
             <img src="/geopolitics/world/card.jpg" alt="" loading="lazy" />
-            <span className="st-pill">COMING TO GOOGLE PLAY</span>
+            <span className="st-pill">OUT 10 JANUARY ON GOOGLE PLAY</span>
             <h2 className="st-gamelogo" aria-label="GeoPolitics"><LivingLogo tap={false} /></h2>
             <p>Build a city in any country: roads, flyovers, metro, railways and stadiums. Then win the election.</p>
           </Link>

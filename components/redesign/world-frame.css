@@ -1,0 +1,92 @@
+/* The site's frame, 30 Dec 2026: the header is the sky of GeoPolitics, the footer its street in the evening. All classes start with wf-.
+   Vehicles are the game's own models (MakingOfIndia repo, Tools/uikit/b3d/webstreet.py), icons are the game's icons. */
+@font-face { font-family: 'Lilita One'; src: url('/geopolitics/world/LilitaOne-Regular.ttf') format('truetype'); font-display: swap; }
+
+/* ---------- Header ---------- */
+.wf-nav { position: relative; z-index: 50; height: 68px; font-family: 'Lilita One', 'Baloo 2', 'Segoe UI', sans-serif; color: #fff; background: linear-gradient(#1a7fe0, #2a9df4); transition: box-shadow .3s; }
+.wf-nav.down { box-shadow: 0 8px 22px rgba(4, 30, 70, .35); }
+.wf-nav * { box-sizing: border-box; }
+.wf-sky, .wf-rail { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.wf-sky i { position: absolute; left: -160px; top: 26px; width: 96px; height: 24px; border-radius: 99px; background: #fff; opacity: .8; animation: wf-drift 90s linear infinite; }
+.wf-sky i::before, .wf-sky i::after { content: ''; position: absolute; border-radius: 50%; background: #fff; }
+.wf-sky i::before { width: 42px; height: 42px; left: 16px; top: -20px; } .wf-sky i::after { width: 30px; height: 30px; right: 16px; top: -12px; }
+.wf-sky .a { animation-delay: -34s; } .wf-sky .b { top: 34px; scale: .6; opacity: .6; animation-duration: 130s; animation-delay: -84s; } .wf-sky .c { top: 18px; scale: .42; opacity: .5; animation-duration: 150s; animation-delay: -20s; }
+.wf-rail::after { content: ''; position: absolute; inset: auto 0 0; height: 9px; background: linear-gradient(#f3f7fc 0 2px, #c3d0df 2px 5px, #6f86a3 5px 7px, #0b3a70 7px); }
+.wf-train { position: absolute; bottom: 7px; left: 0; width: 470px; height: 32px; background: url('/brand/street/metro.webp') left bottom / 100% auto no-repeat; animation: wf-train 28s linear 3s infinite both; }
+.wf-nav-in { position: relative; max-width: 1240px; height: 59px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wf-brand { flex: none; align-self: flex-start; margin: 4px auto 0 0; border-radius: 16px; }
+.wf-brand .ml { height: 82px; width: auto; filter: drop-shadow(0 5px 6px rgba(4, 30, 70, .3)); }
+.wf-tabs { display: flex; gap: 10px; }
+.wf-tab { position: relative; display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 16px 3px 9px; border-radius: 14px; border: 3px solid #08386c; background: linear-gradient(#56b2ff, #2f8bea 52%, #2079d8 54%, #2a86e4); box-shadow: 0 3px 0 #08386c, inset 0 2px 0 rgba(255, 255, 255, .4); color: #fff; font-size: 19px; letter-spacing: .3px; text-decoration: none; -webkit-text-stroke: 4px #0b3a70; paint-order: stroke fill; transition: transform .15s, filter .15s; }
+.wf-tab span { paint-order: stroke fill; }
+.wf-tab img { width: 34px; height: 34px; margin: -6px 0 0; transition: transform .35s cubic-bezier(.3, 2.4, .5, 1); }
+.wf-tab:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.wf-tab:hover img { transform: scale(1.2) rotate(-8deg); }
+.wf-tab:active { transform: translateY(3px); box-shadow: 0 0 0 #08386c, inset 0 2px 0 rgba(255, 255, 255, .4); }
+.wf-tab.on { border-color: #a75a00; background: linear-gradient(#ffe07a, #ffbe2b 50%, #f7a30e 54%, #ffb62c); box-shadow: 0 3px 0 #a75a00, inset 0 2px 0 rgba(255, 255, 255, .6); -webkit-text-stroke-color: #9a5200; }
+.wf-nav a:focus-visible, .wf-nav button:focus-visible, .wf-foot a:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
+.wf-burger { display: none; flex: none; width: 50px; height: 46px; padding: 0 0 3px; border-radius: 14px; border: 3px solid #08386c; background: linear-gradient(#56b2ff, #2f8bea 52%, #2079d8 54%, #2a86e4); box-shadow: 0 3px 0 #08386c, inset 0 2px 0 rgba(255, 255, 255, .4); place-content: center; gap: 5px; cursor: pointer; }
+.wf-burger i { width: 24px; height: 5px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1.5px #0b3a70; transition: transform .25s, opacity .2s; }
+.wf-burger.on i:nth-child(1) { transform: translateY(10px) rotate(45deg); } .wf-burger.on i:nth-child(2) { opacity: 0; } .wf-burger.on i:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
+.wf-menu { position: absolute; z-index: -1; top: 68px; left: 0; right: 0; height: calc(100dvh - 68px); overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 40px max(18px, env(safe-area-inset-right, 0px)) 30px max(18px, env(safe-area-inset-left, 0px)); background: linear-gradient(#249df2, #7fd0ff 60%, #cfeeff); }
+.wf-menu-link { display: flex; align-items: center; gap: 14px; padding: 12px 18px 15px 14px; border-radius: 20px; border: 3px solid #08386c; background: linear-gradient(#4aa9ff, #1f6fd6); box-shadow: 0 6px 0 #08386c, inset 0 2px 0 rgba(255, 255, 255, .4); color: #fff; text-decoration: none; font: 600 17px/1.2 'Baloo 2', 'Segoe UI', sans-serif; animation: wf-pop .45s cubic-bezier(.2, 1.6, .4, 1) both; }
+.wf-menu-link b { display: block; font: 400 28px/1 'Lilita One', 'Baloo 2', sans-serif; letter-spacing: .3px; margin-bottom: 4px; -webkit-text-stroke: 5px #0b3a70; paint-order: stroke fill; }
+.wf-menu-link.on { border-color: #a75a00; background: linear-gradient(#ffe07a, #f7a30e); box-shadow: 0 6px 0 #a75a00, inset 0 2px 0 rgba(255, 255, 255, .6); color: #5b3100; } .wf-menu-link.on b { color: #fff; -webkit-text-stroke-color: #9a5200; }
+
+/* ---------- Footer: the street ---------- */
+.wf-foot { position: relative; background: #0d1430; color: #c9d4f2; font: 500 17px/1.45 'Baloo 2', 'Segoe UI', system-ui, sans-serif; text-transform: none; }
+.wf-foot * { box-sizing: border-box; }
+.wf-street { position: relative; height: 300px; overflow: hidden; background: linear-gradient(#141c4c, #2b3f8c 52%, #5a5fae 78%); }
+.wf-street > i { position: absolute; }
+.wf-stars { inset: 0 0 45%; background: radial-gradient(1.6px 1.6px at 30px 40px, #fff, transparent), radial-gradient(1.2px 1.2px at 130px 90px, #dfe8ff, transparent), radial-gradient(1.8px 1.8px at 210px 26px, #fff, transparent), radial-gradient(1.2px 1.2px at 290px 74px, #dfe8ff, transparent), radial-gradient(1.4px 1.4px at 350px 118px, #fff, transparent) 0 0 / 400px 150px; animation: wf-twinkle 4s ease-in-out infinite; }
+.wf-moon { right: 12%; top: 30px; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fffdf0, #ffeeb4); box-shadow: 0 0 34px 10px rgba(255, 238, 180, .35); }
+.wf-row { inset: auto 0 72px; height: 170px; background: url('/brand/street/street.webp') 50% 100% / auto 170px repeat-x; }
+.wf-row.on { background-image: url('/brand/street/street_lit.webp'); -webkit-mask: linear-gradient(90deg, #000 45%, transparent 55%) 100% 0 / 230% 100% no-repeat; mask: linear-gradient(90deg, #000 45%, transparent 55%) 100% 0 / 230% 100% no-repeat; transition: -webkit-mask-position 2.6s ease-in-out .3s, mask-position 2.6s ease-in-out .3s; }
+.wf-street.lit .wf-row.on { -webkit-mask-position: 0 0; mask-position: 0 0; }
+.wf-road { position: absolute; inset: auto 0 0; height: 78px; background: linear-gradient(#8f9cbd 0 7px, #5a6688 7px 10px, #2c3453 10px 72px, #5a6688 72px 75px, #7a87a8 75px); }
+.wf-road::before { content: ''; position: absolute; left: 0; right: 0; top: 39px; height: 4px; background: repeating-linear-gradient(90deg, #e9eefb 0 34px, transparent 34px 68px); opacity: .85; }
+.wf-road > span { position: absolute; left: 0; animation: wf-right 21s linear infinite paused; }
+.wf-street.go .wf-road > span { animation-play-state: running; }
+.wf-road .far { bottom: 40px; z-index: 1; } .wf-road .near { bottom: 7px; z-index: 2; animation-name: wf-left; }
+/* One speed in each lane: nobody drives through the one in front. */
+.wf-road .far { animation-duration: 17s; animation-delay: -2s; } .wf-road .far.two { animation-delay: -10.5s; } .wf-road .near { animation-duration: 20s; animation-delay: -9s; } .wf-road .near.two { animation-delay: -18.5s; }
+.car { position: relative; display: block; background: 50% 100% / 100% auto no-repeat; animation: wf-ride .5s ease-in-out infinite alternate; }
+.wf-street:not(.go) .car { animation-play-state: paused; }
+.car::before { content: ''; position: absolute; inset: auto 3% -3px; height: 9px; border-radius: 50%; background: rgba(6, 10, 30, .55); filter: blur(3px); z-index: -1; }
+.car::after { content: ''; position: absolute; left: 97%; bottom: 14%; width: 92px; height: 26px; background: linear-gradient(90deg, rgba(255, 240, 180, .55), rgba(255, 240, 180, 0)); clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%); }
+.near .car::after { left: auto; right: 97%; transform: scaleX(-1); }
+.car.bus { width: 172px; height: 62px; background-image: url('/brand/street/bus_left.webp'); } .car.red { width: 82px; height: 32px; background-image: url('/brand/street/car_left.webp'); }
+.car.taxi { width: 74px; height: 29px; background-image: url('/brand/street/taxi.webp'); } .car.truck { width: 122px; height: 54px; background-image: url('/brand/street/truck.webp'); }
+
+/* ---------- Footer: all the information, once ---------- */
+.wf-foot-in, .wf-foot-end { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+.wf-foot-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, .95fr) minmax(0, 1.35fr); gap: 28px 40px; padding-block: 42px 34px; }
+.wf-foot-brand .ml { width: min(300px, 100%); height: auto; }
+.wf-foot-brand p { margin: 14px 0 0; max-width: 17em; font-size: 18px; color: #dfe8ff; }
+.wf-foot h2, .wf-foot h3 { margin: 0; font-family: 'Lilita One', 'Baloo 2', sans-serif; font-weight: 400; letter-spacing: .3px; text-transform: none; }
+.wf-foot h2 { color: #ffc93c; font-size: 25px; line-height: 1; margin-bottom: 14px; }
+.wf-foot-col { display: flex; flex-direction: column; align-items: flex-start; }
+.wf-foot-col a { display: flex; align-items: center; gap: 10px; min-height: 46px; color: #fff; font-weight: 600; font-size: 18px; text-decoration: none; transition: color .15s, transform .2s; }
+.wf-foot-col a:hover { color: #ffe07a; transform: translateX(5px); }
+.wf-foot img { width: 34px; height: 34px; flex: none; transition: transform .35s cubic-bezier(.3, 2.4, .5, 1); }
+.wf-foot-col a:hover img { transform: scale(1.18) rotate(-8deg); }
+.wf-foot-help p { margin: 0; } .wf-foot-help .select-all { color: #fff; font-weight: 700; overflow-wrap: anywhere; }
+.wf-foot-help h3 { display: flex; align-items: center; gap: 10px; margin: 16px 0 5px; color: #fff; font-size: 20px; line-height: 1.1; }
+.wf-foot-end { padding-block: 0 30px; font-size: 14.5px; line-height: 1.5; color: #a3b1da; }
+.wf-foot-end p { margin: 0; max-width: none; } .wf-foot-end p:first-child { border-top: 2px solid #22305f; padding-top: 18px; } .wf-foot-end p + p { margin-top: 6px; }
+
+@keyframes wf-drift { to { transform: translateX(calc(100vw + 420px)); } }
+@keyframes wf-train { 0% { transform: translateX(-490px); } 62%, 100% { transform: translateX(calc(100vw + 40px)); } }
+@keyframes wf-right { from { transform: translateX(-300px); } to { transform: translateX(calc(100vw + 60px)); } }
+@keyframes wf-left { from { transform: translateX(calc(100vw + 110px)); } to { transform: translateX(-300px); } }
+@keyframes wf-ride { to { transform: translateY(-1.2px); } }
+@keyframes wf-twinkle { 50% { opacity: .45; } }
+@keyframes wf-pop { from { transform: translateY(26px) scale(.8); opacity: 0; } }
+
+@media (max-width: 1000px) { .wf-foot-in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .wf-tabs { display: none; } .wf-burger { display: grid; } .wf-brand .ml { height: 72px; } }
+@media (max-width: 560px) {
+  .wf-street { height: 236px; } .wf-row { height: 132px; background-size: auto 132px; bottom: 64px; } .wf-road { height: 70px; }
+  .wf-foot-in { gap: 28px 18px; } .wf-foot-brand, .wf-foot-help { grid-column: 1 / -1; } .wf-foot-brand .ml { width: 250px; }
+}
+@media (prefers-reduced-motion: reduce) { .wf-nav *, .wf-foot * { animation: none !important; transition: none !important; } .wf-sky i { left: 40%; } .wf-sky .b { left: 62%; } .wf-sky .c { left: 26%; } .wf-road > span { left: 12%; } .wf-road > .two { left: 58%; } .wf-road .near { left: 32%; } .wf-road .near.two { left: 74%; } }

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { STUDIO_INFO } from '../constants';
 import './redesign/redesign.css';
-import MoitraSeal from './redesign/MoitraSeal';
+import { MoitraSun } from './redesign/MoitraLogo';
 import LivingLogo from './LivingLogo';
 
 // The studio's front page (redesign approved 28 Oct 2026): both games in one hero, split by a
@@ -74,7 +74,7 @@ const StudioHome: React.FC = () => {
 
       <div className="rd-wrap">
         <div className="st-thesis">
-          <div className="st-thesis-h"><MoitraSeal size={132} /><h1>We make games about <em>how power works.</em></h1></div>
+          <div className="st-thesis-h"><MoitraSun size={148} /><h1>We make games about <em>how power works.</em></h1></div>
           <p>{STUDIO_INFO.name} is a small independent studio. Our games run on real places, real numbers and the day's news, kept neutral and simplified so anyone can play.</p>
         </div>
         <div className="st-games">

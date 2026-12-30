@@ -32,7 +32,11 @@ const ScrollToTop = ({ mainRef }: { mainRef: React.RefObject<HTMLElement> }) => 
     reset();
     // Second pass to catch after Suspense finishes rendering the lazy chunk
     const timer = setTimeout(reset, 120);
-    return () => clearTimeout(timer);
+    if (!hash) return () => clearTimeout(timer);
+    // The section may stand in the footer, which moves down while the page above it loads: follow it until the visitor scrolls.
+    const grow = new ResizeObserver(reset), stop = () => { grow.disconnect(); clearTimeout(timer); window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); window.removeEventListener('keydown', stop); };
+    grow.observe(document.body); window.addEventListener('wheel', stop, { passive: true }); window.addEventListener('touchstart', stop, { passive: true }); window.addEventListener('keydown', stop); setTimeout(() => grow.disconnect(), 6000);
+    return stop;
   }, [pathname, hash, mainRef]);
   return null;
 };

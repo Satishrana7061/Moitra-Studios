@@ -1,6 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { STUDIO_INFO } from '../constants';
 import LivingLogo from './LivingLogo';
 import './redesign/world.css';
 
@@ -189,17 +187,6 @@ const GeoPoliticsPage: React.FC = () => {
       <section className="gw-end">
         <Film id="dusk" label="Paris at night" />
         <div><LivingLogo night /><p>Your first road is waiting.</p><Play light /></div>
-      </section>
-
-      <section className="gw-info" id="player-information">
-        <h2>Player information</h2>
-        <ul>
-          <li><a href="/privacy.html">Privacy Policy</a>: what GeoPolitics collects and why (see “GeoPolitics city builder”).</li>
-          <li><Link to="/terms-of-service">Terms of Service</Link>: the rules for playing and buying in GeoPolitics.</li>
-          <li><strong>Delete your account and data:</strong> in the game open Settings › Account › Delete account, or email <span className="select-all">{STUDIO_INFO.email}</span> with your state or country and room.</li>
-          <li><strong>Support:</strong> <span className="select-all">{STUDIO_INFO.email}</span></li>
-        </ul>
-        <p>Maps: Natural Earth. India: DataMeet India community, CC BY 2.5 IN. 3D art: Kenney (CC0). People seen close up: Microsoft Rocketbox (MIT). Flags: Wikimedia Commons. All pictures and films are from the game.</p>
       </section>
     </div>
   );

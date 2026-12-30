@@ -1,0 +1,29 @@
+/* The studio's living logo: letters shoot up like the buildings of the game, the sun comes up, then a little wave every few seconds. */
+.ml { display: block; overflow: visible; }
+.ml g, .ml path, .ml rect, .ml circle { transform-box: fill-box; }
+.ml g[transform], .ml path[transform], .ml use { transform-box: view-box; }
+.ml-letter { transform-origin: 50% 100%; animation: ml-in .75s cubic-bezier(.2, 1.7, .4, 1) calc(var(--i) * 70ms + 80ms) both, ml-hop 9s ease-in-out calc(var(--i) * 110ms + 2.4s) infinite; }
+.ml-lift { transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.3, 2.4, .5, 1); }
+.ml-letter:hover .ml-lift { transform: translateY(-10px) rotate(-4deg); }
+.ml .ml-sun, .ml .ml-rays, .ml .ml-quick, .ml .ml-ball, .ml .ml-halo { transform-box: view-box; transform-origin: 0 0; }
+.ml-sun { animation: ml-rise 1s cubic-bezier(.2, 1.5, .4, 1) .45s both; }
+.ml-rays { animation: ml-turn 36s linear infinite; }
+.ml-rays.back { animation-duration: 52s; animation-direction: reverse; }
+.ml-quick { transition: transform 1.2s cubic-bezier(.2, 1.3, .4, 1); }
+.ml:hover .ml-quick, a:hover > .ml .ml-quick { transform: rotate(90deg); }
+.ml-ball { animation: ml-breathe 4.5s ease-in-out infinite; }
+.ml-halo { animation: ml-glow 4.5s ease-in-out infinite; }
+.ml-ribbon { transform-origin: 50% 0; animation: ml-drop .6s cubic-bezier(.2, 1.7, .4, 1) .75s both; }
+.ml-shine { animation: ml-shine 9s ease-in-out 3.2s infinite both; }
+.ml .ml-star { transform-box: view-box; animation: ml-star 4.5s ease-in-out 1.6s infinite both; }
+/* Nothing starts invisible: the name can be read from the first picture on. */
+@keyframes ml-in { from { transform: scale(1.05, .5); } }
+@keyframes ml-hop { 0%, 11%, 100% { transform: none; } 2% { transform: scale(1.08, .88); } 5% { transform: translateY(-17px) scale(.95, 1.07); } 8.5% { transform: scale(1.07, .92); } }
+@keyframes ml-rise { from { transform: translateY(34px) scale(.5) rotate(-90deg); } }
+@keyframes ml-turn { to { transform: rotate(360deg); } }
+@keyframes ml-breathe { 50% { transform: scale(1.045); } }
+@keyframes ml-glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes ml-drop { from { transform: translateY(-16px) scaleX(.6); } }
+@keyframes ml-shine { 0%, 62% { transform: translateX(0) skewX(-18deg); } 76%, 100% { transform: translateX(1080px) skewX(-18deg); } }
+@keyframes ml-star { 0%, 55%, 100% { transform: translate(222px, 44px) scale(0) rotate(0); } 25% { transform: translate(222px, 44px) scale(1) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .ml *, .ml { animation: none !important; transition: none !important; } .ml-shine { display: none; } }

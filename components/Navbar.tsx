@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../constants';
-import './redesign/redesign.css';
-import MoitraSeal from './redesign/MoitraSeal';
+import './redesign/world-frame.css';
+import MoitraLogo from './redesign/MoitraLogo';
 
-// The studio's bar (28 Oct 2026): Moitra Studios on the left, its two games and the home page on
-// the right. On phones the links open in a full, solid panel.
+// The site's header (owner, 30 Dec 2026: it belongs to the GeoPolitics page). It is the sky of the game: clouds drift through it,
+// a metro runs along its lower edge, and the pages are the game's own buttons with its icons. On phones they open as a full panel.
+const ICON: Record<string, string> = { home: 'house', geopolitics: 'map', rajneeti: 'vote' };
+const ABOUT: Record<string, string> = { home: 'Our studio', geopolitics: 'Build a city in any country', rajneeti: 'Win the Indian election' };
+
 const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -23,28 +25,33 @@ const Navbar: React.FC = () => {
   }, []);
 
   useEffect(() => { setOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [open]);
 
   return (
-    <nav className={`st-nav${scrolled || open ? ' solid' : ''}`} aria-label="Main">
-      <div className="st-nav-in">
-        <Link to="/" className="st-brand" aria-label="Moitra Studios home">
-          <MoitraSeal size={46} label="" />
-          <span className="st-word">MOITRA<small>STUDIOS</small></span>
-        </Link>
-        <div className="st-navlinks">
+    <nav className={`wf-nav${scrolled || open ? ' down' : ''}`} aria-label="Main">
+      <div className="wf-sky" aria-hidden="true"><i className="a" /><i className="b" /><i className="c" /></div>
+      <div className="wf-rail" aria-hidden="true"><span className="wf-train" /></div>
+      <div className="wf-nav-in">
+        <Link to="/" className="wf-brand" aria-label="Moitra Studios home"><MoitraLogo label="" /></Link>
+        <div className="wf-tabs">
           {NAV_LINKS.map(l => (
-            <Link key={l.href} to={l.href} className={`st-navlink ${l.page}${isActive(l.href) ? ' on' : ''}`}>{l.label}</Link>
+            <Link key={l.href} to={l.href} className={`wf-tab${isActive(l.href) ? ' on' : ''}`} aria-current={isActive(l.href) ? 'page' : undefined}>
+              <img src={`/brand/icons/${ICON[l.page]}.webp`} alt="" width={34} height={34} /><span>{l.label}</span>
+            </Link>
           ))}
         </div>
-        <button type="button" className="st-burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <button type="button" className={`wf-burger${open ? ' on' : ''}`} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /><i /></button>
       </div>
       {open && (
-        <div className="st-menu">
+        <div className="wf-menu">
           {NAV_LINKS.map((l, i) => (
-            <Link key={l.href} to={l.href} className={`st-menu-link ${l.page}${isActive(l.href) ? ' on' : ''}`} style={{ animationDelay: `${i * 0.06}s` }}>
-              <small>{l.page === 'home' ? 'STUDIO' : l.page === 'geopolitics' ? 'WORLD STRATEGY' : 'INDIAN POLITICS'}</small>{l.label}
+            <Link key={l.href} to={l.href} className={`wf-menu-link${isActive(l.href) ? ' on' : ''}`} style={{ animationDelay: `${i * 0.07}s` }}>
+              <img src={`/brand/icons/${ICON[l.page]}.webp`} alt="" width={56} height={56} /><span><b>{l.label}</b>{ABOUT[l.page]}</span>
             </Link>
           ))}
         </div>

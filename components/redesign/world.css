@@ -30,6 +30,9 @@
 .gw-btn svg { width: 26px; height: 26px; fill: #fff; flex: none; }
 a.gw-btn:hover { transform: translateY(-3px); }
 a.gw-btn:active { transform: translateY(5px) scale(.98); box-shadow: 0 1px 0 #1f6b12; }
+.gw-get { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.gw-btn.pc { border-color: #0d4a8c; -webkit-text-stroke-color: #0d3f7a; background: linear-gradient(#7fd0ff, #3aa6f0 48%, #1a86dc 52%, #2f9bea); box-shadow: 0 6px 0 #0d4a8c, 0 14px 24px rgba(0, 30, 60, .3); }
+a.gw-btn.pc:active { box-shadow: 0 1px 0 #0d4a8c; }
 .gw-btn.soon { border-color: #a75a00; -webkit-text-stroke-color: #9a5200; background: linear-gradient(#ffe07a, #ffbe2b 48%, #f7a30e 52%, #ffb62c); box-shadow: 0 6px 0 #a75a00, 0 14px 24px rgba(0, 30, 60, .3); }
 .gw a:focus-visible, .gw button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
 

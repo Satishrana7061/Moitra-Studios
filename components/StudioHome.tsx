@@ -63,7 +63,7 @@ const StudioHome: React.FC = () => {
     <div className="rd-page st w-full flex-1">
       <div className="st-split" ref={split} style={{ ['--cut' as string]: '55%' } as React.CSSProperties}>
         <Link to="/geopolitics" className="st-side gp" aria-label="GeoPolitics">
-          <div className="st-lbl"><small>City builder · 195 countries</small><strong><LivingLogo eager tap={false} /></strong><span>Draw the roads. Win the vote.</span></div>
+          <div className="st-lbl"><small>City builder · out now for Windows</small><strong><LivingLogo eager tap={false} /></strong><span>Draw the roads. Win the vote.</span></div>
         </Link>
         <Link to="/rajneeti" className="st-side rj" aria-label="Rajneeti">
           <div className="st-lbl"><small>Indian politics · strategy</small><strong>Rajneeti</strong><span>Build a party. Win 272 seats.</span></div>
@@ -80,7 +80,7 @@ const StudioHome: React.FC = () => {
         <div className="st-games">
           <Link className="st-gcard" to="/geopolitics">
             <img src="/geopolitics/world/card.jpg" alt="" loading="lazy" />
-            <span className="st-pill">OUT 10 JANUARY ON GOOGLE PLAY</span>
+            <span className="st-pill">OUT NOW FOR WINDOWS · 10 JANUARY ON ANDROID</span>
             <h2 className="st-gamelogo" aria-label="GeoPolitics"><LivingLogo tap={false} /></h2>
             <p>Build a city in any country: roads, flyovers, metro, railways and stadiums. Then win the election.</p>
           </Link>

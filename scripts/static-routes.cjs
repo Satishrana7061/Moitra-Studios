@@ -12,9 +12,9 @@ const routes = [
 const META = {
   geopolitics: {
     title: 'GeoPolitics: City Builder | Build a city in any country, win elections, lead your nation',
-    desc: 'GeoPolitics is a free 3D city building and politics game for Android. Start in 195 countries and 368 real cities, draw your own roads, flyovers, metro, railways and canals, win elections and trade with the world. Play offline or online.',
+    desc: 'GeoPolitics is a 3D city building and politics game, out now for Windows PC on itch.io and free on Android. Start in 195 countries and 368 real cities, draw your own roads, flyovers, metro, railways and canals, win elections and trade with the world. Play offline or online.',
     image: 'https://moitrastudios.com/geopolitics/world/og.jpg',
-    keys: 'GeoPolitics, city builder, city building game, 3D city builder, offline city builder, build roads game, metro game, train station game, flyover, traffic game, city simulator, India city builder, politics game, election game, strategy game, nation building, world building, trade game, alliances, United Nations game, multiplayer strategy, Android, free to play, Moitra Studios',
+    keys: 'GeoPolitics, city builder, city building game, 3D city builder, offline city builder, build roads game, metro game, train station game, flyover, traffic game, city simulator, India city builder, politics game, election game, strategy game, nation building, world building, trade game, alliances, United Nations game, multiplayer strategy, Windows PC game, itch.io, laptop game, Android, Moitra Studios',
   },
 };
 const index = path.join('dist', 'index.html');

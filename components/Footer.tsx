@@ -37,6 +37,7 @@ const Footer: React.FC = () => {
         <div className="wf-foot-col">
           <h2>Games</h2>
           <Link to="/geopolitics"><Icon of="map" />GeoPolitics</Link>
+          <a href="https://geopoliticsgame.itch.io/geopolitics-game" target="_blank" rel="noopener noreferrer"><Icon of="map" />GeoPolitics for Windows</a>
           <Link to="/rajneeti"><Icon of="vote" />Rajneeti</Link>
         </div>
         <div className="wf-foot-col">

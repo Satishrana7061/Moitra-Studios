@@ -10,9 +10,11 @@ const C = '/geopolitics/world';
 // Turn to true on the day the game is live on Google Play: every button then leads to the store.
 const LIVE = false;
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.geopolitics';
+// The Windows version, out since 1 January 2027.
+export const PC_URL = 'https://geopoliticsgame.itch.io/geopolitics-game';
 
 export const PAGE_TITLE = 'GeoPolitics: City Builder | Build a city in any country, win elections, lead your nation';
-export const PAGE_DESC = 'GeoPolitics is a free 3D city building and politics game for Android. Start in 195 countries and 368 real cities, draw your own roads, flyovers, metro, railways and canals, win elections and trade with the world. Play offline or online.';
+export const PAGE_DESC = 'GeoPolitics is a 3D city building and politics game, out now for Windows PC on itch.io and free on Android. Start in 195 countries and 368 real cities, draw your own roads, flyovers, metro, railways and canals, win elections and trade with the world. Play offline or online.';
 
 const CITIES = [
   { id: 'paris', flag: 'fr', city: 'Paris', land: 'France', see: 'Eiffel Tower' },
@@ -51,16 +53,19 @@ const POWER = [
 ];
 
 const ASK = [
-  { q: 'Is GeoPolitics free?', a: 'Yes. You watch an ad only when you choose to, for a reward. Packs of bricks can be bought, but you never need them.' },
+  { q: 'Is GeoPolitics free?', a: 'On Android, yes. You watch an ad only when you choose to, for a reward. Packs of bricks can be bought, but you never need them. The Windows version costs $4.99 once: no ads, and nothing more to buy inside.' },
   { q: 'Can I play offline?', a: 'Yes. Your city works without internet, and is saved online the next time you are connected.' },
   { q: 'Can I play as my own country?', a: 'Almost certainly: 195 countries are in the game, with 368 real cities. In India you lead one of 36 states and union territories.' },
   { q: 'Can I build roads anywhere?', a: 'Yes. Start with your finger wherever you like and drag. Streets, roads and wide roads follow your finger, and new plots open beside them.' },
+  { q: 'Can I play on a PC or laptop?', a: 'Yes, now. Get the Windows version on itch.io, unpack the zip and open GeoPolitics.exe. It needs Windows 10 or 11 (64 bit), 8 GB of memory and about 1 GB of space. Play with the mouse, W A S D and F11 for full screen.' },
   { q: 'Which phones does it run on?', a: 'Android phones and tablets with Android 7.1 or newer.' },
 ];
 
 const Play: React.FC<{ light?: boolean }> = ({ light }) => LIVE
   ? <a className={`gw-btn${light ? ' light' : ''}`} href={PLAY_URL} target="_blank" rel="noopener noreferrer"><Tri />Get it on Google Play</a>
   : <span className={`gw-btn soon${light ? ' light' : ''}`}><Tri />Out 10 January on Google Play</span>;
+const Pc: React.FC = () => <a className="gw-btn pc" href={PC_URL} target="_blank" rel="noopener noreferrer"><Win />Get it for Windows</a>;
+const Win = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1.6 1.6 0 0 1 1.6 1.6v10.3a1.6 1.6 0 0 1-1.6 1.6h-5.6l.6 2.2h1.8V21H7.2v-1.3H9l.6-2.2H4a1.6 1.6 0 0 1-1.6-1.6V5.6A1.6 1.6 0 0 1 4 4zm.5 2.1v9.3h15V6.1z" /></svg>;
 const Tri = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 1.2 1.3 1.9 2.3 1.3l12.3-7.8c1-.6 1-2 0-2.6L8.3 2.9C7.3 2.3 6 3 6 4.2z" /></svg>;
 
 // A film that plays only while it is on screen (saves data and battery): muted, looping, with a still first.
@@ -130,8 +135,8 @@ const GeoPoliticsPage: React.FC = () => {
           </div>
           <h1>Build a city in any country on Earth</h1>
           <p>Draw the roads. Run the trains. Win the vote.</p>
-          <Play />
-          <small>Free for Android. Plays offline.</small>
+          <div className="gw-get"><Pc /><Play /></div>
+          <small>Windows: $4.99 on itch.io, out now. Android: free. Plays offline.</small>
         </div>
       </section>
 
@@ -186,7 +191,7 @@ const GeoPoliticsPage: React.FC = () => {
 
       <section className="gw-end">
         <Film id="dusk" label="Paris at night" />
-        <div><LivingLogo night /><p>Your first road is waiting.</p><Play light /></div>
+        <div><LivingLogo night /><p>Your first road is waiting.</p><div className="gw-get"><Pc /><Play light /></div></div>
       </section>
     </div>
   );
